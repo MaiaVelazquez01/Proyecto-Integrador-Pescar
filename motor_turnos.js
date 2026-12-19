@@ -2,13 +2,13 @@
 // Emprendimiento: Essenza – Centro de estética
 // =========================================================================
 
-// 1. DICCIONARIO DE DATOS Y CONFIGURACIÓN INICA
+// 1. DICCIONARIO DE DATOS Y CONFIGURACIÓN INICIAL
 const NOMBRE_NEGOCIO = "Essenza";
 const IVA_PORCENTAJE = 0.21;
 
 // Datos de la solicitud de reserva actual
 let nombreCliente = "Maia Velazquez";
-let servicioSeleccionado = "Tratamiento facial";
+let servicioSeleccionado = "Deep Clean";
 
 let cuposDisponibles = 8;
 let agendaAbierta = true;
@@ -42,29 +42,23 @@ if(cuposDisponibles > 0 && agendaAbierta === true) {
 }
 
 // REGLA 2: CÁLCULO DE DESCUENTOS Y TARIFA FINAL
-// SI el cliente es EssenzialVIP, ENTONCES se aplica un descuento del 15% sobre el precio base, SINO SI el código de cupón ingresado es igual a "BIENVENIDA10", ENTONCES se aplica un descuento del 10% sobre el precio base, SINO el precio se mantiene sin descuento.
+// SI el cliente es EssenzialVIP, ENTONCES se aplica un descuento del 15% sobre el precio base, SINO SI el código de cupón ingresado es igual a "NEWSLETTER10", ENTONCES se aplica un descuento del 10% sobre el precio base, SINO el precio se mantiene sin descuento.
 if (reservaAutorizada === true) {
-    if(esEssenzialVIP === true){
-    porcentajeDescuento = 0.15;
+   
+    if (esEssenzialVIP === true) {
+        porcentajeDescuento = 0.15;
+        console.log("[BENEFICIO] Se aplicó un 15% de descuento por categoría VIP.");
+    } else if (codigoCupon === "NEWSLETTER10") {
+        porcentajeDescuento = 0.10;
+        console.log("[BENEFICIO] Se aplicó un 10% de descuento por cupón válido.");
+    } else {
+        console.log("[TARIFA ESTÁNDAR] No se registran descuentos aplicables.");
+    }
+
     montoDescuento = precioBaseServicio * porcentajeDescuento;
     precioConDescuento = precioBaseServicio - montoDescuento;
     montoIVA = precioConDescuento * IVA_PORCENTAJE;
     precioFinalTotal = precioConDescuento + montoIVA;
-    console.log("[BENEFICIO] Se aplicó un 15% de descuento por catagoría VIP.");
-    } else {
-        if(codigoCupon === "BIENVENIDA10"){
-        porcentajeDescuento = 0.10;
-        montoDescuento = precioBaseServicio * porcentajeDescuento;
-        precioConDescuento = precioBaseServicio - montoDescuento;
-        montoIVA = precioConDescuento * IVA_PORCENTAJE;
-        precioFinalTotal = precioConDescuento + montoIVA;
-        console.log("[BENEFICIO] Se aplicó un 10% de descuento por cupón válido.");
-        } else {
-            console.log("[TARIFA ESTÁNDAR] No se registran descuentos aplicables.");
-            montoIVA = precioBaseServicio * IVA_PORCENTAJE;
-            precioFinalTotal = precioBaseServicio + montoIVA;
-        }
-    }
 
     console.log("----------------------------------------------------");
     console.log(`RESUMEN DE FACTURACIÓN DE TURNO:`);
